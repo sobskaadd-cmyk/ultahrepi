@@ -1,0 +1,377 @@
+:root {
+    --primary-pink: #ff477e;
+    --bright-blue: #00d2ff;
+    --accent-glow: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* Background playful dengan kombinasi pink cerah dan biru cerah yang kontras tapi lembut di mata */
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 40%, #4facfe 100%);
+    background-size: 200% 200%;
+    animation: gradientBG 10s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Ornamen background mengambang */
+.bg-ornament {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.35;
+    animation: floatOrnament 6s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+.o-1 { top: 10%; left: 10%; animation-delay: 0s; }
+.o-2 { top: 15%; right: 12%; animation-delay: 1.5s; }
+.o-3 { bottom: 12%; left: 15%; animation-delay: 3s; }
+.o-4 { bottom: 15%; right: 10%; animation-delay: 4.5s; }
+
+@keyframes floatOrnament {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+.page {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    padding: 20px;
+    text-align: center;
+    z-index: 2;
+}
+
+.page.active {
+    display: block;
+}
+
+/* --- HEADER BANNER --- */
+.header-banner h1 {
+    font-family: 'Fredoka', cursive;
+    color: #ffffff;
+    font-size: 2.3rem;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 255, 255, 0.8);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.header-banner p {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    margin-bottom: 18px;
+}
+
+.score-board {
+    background: rgba(255, 255, 255, 0.9);
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #ff2a6d;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    border: 3px solid #00d2ff;
+    margin-bottom: 22px;
+}
+
+/* --- KOTAK / BOX GAME (MEMORY GRID) --- */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.card {
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 18px;
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Efek Glow & Cahaya pada Box */
+    box-shadow: 0 8px 25px rgba(0, 210, 255, 0.4), 0 0 15px rgba(255, 255, 255, 0.6);
+    border: 3px solid #ffffff;
+}
+
+.card:hover {
+    transform: scale(1.06);
+    box-shadow: 0 12px 30px rgba(255, 71, 126, 0.6), 0 0 20px rgba(0, 210, 255, 0.8);
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    font-size: 2.4rem;
+}
+
+.card-front {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+    border: 3px solid white;
+    box-shadow: inset 0 0 12px rgba(255,255,255,0.6);
+}
+
+.card-back {
+    background: #ffffff;
+    transform: rotateY(180deg);
+    border: 3px solid #ff477e;
+}
+
+/* --- MODERN POP-UP --- */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.popup-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px 35px;
+    border-radius: 30px;
+    width: 85%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border: 6px solid #ff477e;
+    text-align: center;
+    position: relative;
+}
+
+.cake-animation-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.birthday-cake {
+    font-size: 3.8rem;
+}
+
+.party-popper-left, .party-popper-right {
+    font-size: 2.2rem;
+}
+
+.popup-content h2 {
+    font-family: 'Fredoka', cursive;
+    color: #ff477e;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.popup-content p {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 22px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+.cute-btn {
+    background: linear-gradient(135deg, #ff477e, #ff758c);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 71, 126, 0.5);
+    transition: transform 0.2s;
+}
+
+.cute-btn:hover {
+    transform: scale(1.06);
+}
+
+/* --- KONFETI BERJATUHAN --- */
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    top: -15px;
+    opacity: 0.9;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* --- HALAMAN 2: GALERI & PLAYFUL VIBES (SENADA DENGAN HALAMAN 1) --- */
+#gallery-page {
+    max-width: 680px;
+}
+
+.gallery-title {
+    font-family: 'Fredoka', cursive;
+    color: #ffffff;
+    font-size: 2.4rem;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 210, 255, 0.8);
+    margin-bottom: 5px;
+}
+
+.gallery-subtitle {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 22px;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.photo-card {
+    background: white;
+    padding: 10px 10px 28px 10px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border: 3px solid #00d2ff;
+    transform: rotate(-2deg);
+    transition: transform 0.3s;
+}
+
+.photo-card:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo-card:hover {
+    transform: scale(1.04) rotate(0deg);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.photo-tag {
+    font-family: 'Fredoka', cursive;
+    font-size: 1rem;
+    color: #ff477e;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.message-box-container {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 25px;
+    border: 4px dashed #ff477e;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.message-box-container h3 {
+    font-family: 'Fredoka', cursive;
+    color: #333;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.editable-wish {
+    background: #fff0f5;
+    padding: 18px;
+    border-radius: 15px;
+    color: #444;
+    font-size: 1rem;
+    line-height: 1.6;
+    outline: none;
+    border: 2px solid transparent;
+    transition: border 0.2s;
+    font-weight: 600;
+}
+
+.editable-wish:focus {
+    border: 2px solid #ff477e;
+    background: #ffffff;
+}
+
+.edit-hint {
+    font-size: 0.82rem;
+    color: #777;
+    margin-top: 10px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .header-banner h1 {
+        font-size: 1.9rem;
+    }
+}
